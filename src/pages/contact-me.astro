@@ -1,24 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Form backend: sign up at https://web3forms.com with the inbox address, paste the access key here.
-// Submissions are emailed to that address; the address itself never appears in the page.
-const WEB3FORMS_ACCESS_KEY = 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
+// Split so the address is not scrapeable as plain text; assembled client-side.
+const user = 'max';
+const domain = 'sedcontra.tech';
 ---
 
 <BaseLayout title="Contact">
   <article class="prose">
     <h1>Contact</h1>
     <p>Working on a software organization that isn't performing the way it should? Send a note.</p>
-    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-      <input type="hidden" name="subject" value="New message from maxsumme.com" />
-      <input type="hidden" name="redirect" value="https://www.maxsumme.com/thanks/" />
-      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
-      <label>Name <input type="text" name="name" required autocomplete="name" /></label>
-      <label>Email <input type="email" name="email" required autocomplete="email" /></label>
-      <label>Message <textarea name="message" required></textarea></label>
-      <button type="submit">Send</button>
-    </form>
+    <p class="contact-email">
+      <a href="#" data-user={user} data-domain={domain}>
+        <span>{user}</span> at <span>{domain}</span>
+      </a>
+    </p>
   </article>
 </BaseLayout>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('.contact-email a');
+  if (link) {
+    const address = `${link.dataset.user}@${link.dataset.domain}`;
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+  }
+</script>

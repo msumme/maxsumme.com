@@ -218,10 +218,3 @@ h1 { font-size: 30.4px; text-align: center; margin: 0 0 0.5rem; }
   letter-spacing: 1px;
   color: var(--muted);
 }
-
-.contact-email {
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: 22px;
-  margin-top: 2rem;
-}

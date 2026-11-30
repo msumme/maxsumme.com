@@ -22,7 +22,7 @@ I'm passionate about finding ways to measure what matters so we *know* that we'r
 
 I explore topics like Lean and Theory of Constraints, as well as Product Thinking, as well as psychology, perception, leadership, and philosophical questions about being human and what's possible for us.
 
-If you're interested in talking about increasing your team's or organization's performance, <a href="/contact-me/" data-type="page" data-id="114">reach out!</a>
+If you're interested in talking about increasing your team's or organization's performance, email me at <a class="email-link" data-user="max" data-domain="sedcontra.tech" href="#">max at sedcontra.tech</a>.
 
 ## About Me
 

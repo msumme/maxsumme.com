@@ -13,7 +13,6 @@ const fullTitle = title === siteName ? `${siteName} | ${tagline}` : `${title} ·
 const path = Astro.url.pathname;
 const navItems = [
   { href: '/', label: 'Home' },
-  { href: '/contact-me/', label: 'Contact' },
   { href: '/about/', label: 'About' },
 ];
 ---
@@ -49,7 +48,17 @@ const navItems = [
     </main>
     <footer class="site-footer">
       <span>© {new Date().getFullYear()} Max Summe</span>
-      <a href="/rss.xml">RSS</a>
+      <span>
+        <a class="email-link" data-user="max" data-domain="sedcontra.tech" href="#">max at sedcontra.tech</a>
+        · <a href="/rss.xml">RSS</a>
+      </span>
     </footer>
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('a.email-link').forEach((link) => {
+        const address = `${link.dataset.user}@${link.dataset.domain}`;
+        link.href = `mailto:${address}`;
+        link.textContent = address;
+      });
+    </script>
   </body>
 </html>

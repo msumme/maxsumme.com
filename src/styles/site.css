@@ -121,6 +121,14 @@ h1 { font-size: 30.4px; text-align: center; margin: 0 0 0.5rem; }
   margin: 0 0 2.5rem;
 }
 
+.post-source {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-nav);
+  font-size: 14.4px;
+}
+
 .post-list { list-style: none; padding: 0; margin: 0; }
 
 .post-list li {

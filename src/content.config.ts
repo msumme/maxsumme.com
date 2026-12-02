@@ -7,6 +7,7 @@ const entrySchema = z.object({
   updatedDate: z.coerce.date().optional(),
   draft: z.boolean().default(false),
   wpId: z.number().optional(),
+  substackUrl: z.string().url().optional(),
 });
 
 const posts = defineCollection({

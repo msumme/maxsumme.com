@@ -9,10 +9,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:substack": "SUBSTACK_FEED=https://noappforthat.substack.com/feed node scripts/sync-substack.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "rss-parser": "^3.13.0",
+    "turndown": "^7.2.5"
   }
 }

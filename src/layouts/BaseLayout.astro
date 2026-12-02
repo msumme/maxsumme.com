@@ -4,11 +4,12 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description?: string;
+  canonicalUrl?: string;
 }
 
 const siteName = 'Max Summe';
 const tagline = 'On Building Software with Teams';
-const { title, description = `${siteName} | ${tagline}` } = Astro.props;
+const { title, description = `${siteName} | ${tagline}`, canonicalUrl } = Astro.props;
 const fullTitle = title === siteName ? `${siteName} | ${tagline}` : `${title} · ${siteName}`;
 const path = Astro.url.pathname;
 const navItems = [
@@ -23,6 +24,7 @@ const navItems = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
